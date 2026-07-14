@@ -1,0 +1,24 @@
+{
+  "schema": "zenon-conformance-coverage/v1",
+  "reference_commit": "667a69d9e9a418edf7580b08492ba5dcb9efd63a",
+  "gates": [
+    {"gate": 0, "name": "corpus integrity", "status": "complete", "mandatory": true, "evidence": "fixtures.jsonl and run.py validation"},
+    {"gate": 1, "name": "deterministic primitives", "status": "partial", "mandatory": true, "evidence": "35 foundation.jsonl expectations were verified against the pinned reference; remaining conformance-tests.md primitive rows are not yet materialized"},
+    {"gate": 2, "name": "deterministic state transitions", "status": "blocked", "mandatory": true, "evidence": "ordered scenario response contract exists; composite momentum-patch fixture absent"},
+    {"gate": 3, "name": "validation and consensus", "status": "partial", "mandatory": true, "evidence": "prose vectors exist; executable precedence/fork/state scenarios incomplete"},
+    {"gate": 4, "name": "contracts and external protocols", "status": "blocked", "mandatory": true, "evidence": "module prose exists; executable contract/RPC/P2P corpus and deterministic RLPx transcript incomplete"},
+    {"gate": 5, "name": "historical replay", "status": "blocked", "mandatory": true, "evidence": "first-10000 mainnet momentum fixture and per-height manifest absent"}
+  ],
+  "modules": [
+    {"module": 1, "status": "partial", "materialized": ["M1.1 hash primitives", "M1.2 selected hash parsing", "M1.3 identity and selector"], "missing": ["Ed25519 derivation/signing", "Swap", "Bridge", "wallet encryption", "PoW anchor", "genesis execution"]},
+    {"module": 2, "status": "partial", "materialized": ["selected fixed-width encodings", "selected RLP encodings", "four populated protobuf serializations"], "missing": ["decode permissiveness", "ABI adversarial corpus", "JSON exact bytes", "Bech32 acceptance corpus", "RLP rejection corpus"]},
+    {"module": 3, "status": "partial", "materialized": ["zero account-block hash", "zero momentum hash"], "missing": ["content sorting", "account store", "mailbox", "pool", "genesis transitions"]},
+    {"module": 4, "status": "partial", "materialized": ["one ordered patch commit"], "missing": ["overlay semantics", "disk/memory manager", "rollback", "crash cuts", "full-state audit digest"]},
+    {"module": 5, "status": "missing", "materialized": [], "missing": ["all ordered block and momentum validation scenarios"]},
+    {"module": 6, "status": "missing", "materialized": [], "missing": ["plasma accounting", "PoW target/trial boundaries", "fusion transitions"]},
+    {"module": 7, "status": "partial", "materialized": ["seeded Int63 and Perm corpus"], "missing": ["election branches", "producer validation", "points", "fork choice", "finality scenarios"]},
+    {"module": 8, "status": "missing", "materialized": [], "missing": ["all embedded-contract state-transition scenarios"]},
+    {"module": 9, "status": "missing", "materialized": [], "missing": ["raw HTTP/WS/IPC request-response corpus"]},
+    {"module": 10, "status": "missing", "materialized": [], "missing": ["discovery", "RLPx", "base protocol", "sync/fetcher/downloader scenarios"]}
+  ]
+}
